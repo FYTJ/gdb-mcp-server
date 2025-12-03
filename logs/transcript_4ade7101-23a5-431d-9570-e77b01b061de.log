@@ -1,0 +1,10 @@
+(lldb) target create "/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/null-pointer2/build/test_nullptr"
+Current executable set to '/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/null-pointer2/build/test_nullptr' (x86_64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = test_nullptr`main + 15 at main.c:6:15, address = 0x000000010000047f
+(lldb) expr 1+1
+(int) $0 = 2
+(lldb) expr &x
+error: <user expression 1>:1:2: use of undeclared identifier 'x'
+    1 | &x
+      |  ^

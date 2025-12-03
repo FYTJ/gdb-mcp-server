@@ -1,0 +1,96 @@
+(gdb) set pagination off
+(gdb) file /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello
+Reading symbols from /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello...
+(gdb) -file-exec-and-symbols /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello
+(gdb) break main
+Breakpoint 1 at 0x1155: file /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello.c, line 3.
+(gdb) -exec-run
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+
+  <https://debuginfod.ubuntu.com>
+
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+(gdb) info breakpoints
+[Thread debugging using libthread_db enabled]
+
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+
+
+Breakpoint 1, main () at /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello.c:3
+
+3	    int x = 0;
+
+Num     Type           Disp Enb Address            What
+
+1       breakpoint     keep y   0x0000555555555155 in main at /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello.c:3
+
+	breakpoint already hit 1 time
+(gdb) thread info
+Invalid thread ID: info
+(gdb) backtrace
+#0  main () at /mnt/hgfs/zhuyanbo/PycharmProjects/gdb-mcp-server/examples/client/c_test/hello/hello.c:3
+(gdb) print x
+$1 = 32767
+(gdb) info registers
+rax            0x555555555149      93824992235849
+
+rbx            0x7fffffffcca8      140737488342184
+
+rcx            0x555555557dc0      93824992247232
+
+rdx            0x7fffffffccb8      140737488342200
+
+rsi            0x7fffffffcca8      140737488342184
+
+rdi            0x1                 1
+
+rbp            0x7fffffffcb80      0x7fffffffcb80
+
+rsp            0x7fffffffcb70      0x7fffffffcb70
+
+r8             0x0                 0
+
+r9             0x7ffff7fca380      140737353917312
+
+r10            0x7fffffffc8a0      140737488341152
+
+r11            0x203               515
+
+r12            0x1                 1
+
+r13            0x0                 0
+
+r14            0x555555557dc0      93824992247232
+
+r15            0x7ffff7ffd000      140737354125312
+
+rip            0x555555555155      0x555555555155 <main+12>
+
+eflags         0x202               [ IF ]
+
+cs             0x33                51
+
+ss             0x2b                43
+
+ds             0x0                 0
+
+es             0x0                 0
+
+fs             0x0                 0
+
+gs             0x0                 0
+
+fs_base        0x7ffff7fa4740      140737353762624
+
+gs_base        0x0                 0
+(gdb) next
+4	    printf("hello\\n");
+(gdb) continue
+Continuing.
+
+hello\nx=1\n~"[Inferior 1 (process 110515) exited normally]\n"

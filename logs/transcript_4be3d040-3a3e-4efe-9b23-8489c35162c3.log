@@ -1,0 +1,44 @@
+(lldb) target create "/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/examples/projects/make_debug_sample/bin/hello"
+Current executable set to '/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/examples/projects/make_debug_sample/bin/hello' (x86_64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = hello`main + 22 at hello.c:14:6, address = 0x00000001000004c6
+(lldb) process launch
+Process 37363 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+    frame #0: 0x00000001000004c6 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:14:6
+   11  	 }
+   12  	
+   13  	 int main(int argc, char **argv) {
+-> 14  	     printf("hello from make_debug_sample\n");
+    	     ^
+   15  	     fflush(stdout);
+   16  	     int n = argc > 1 ? atoi(argv[1]) : 10;
+   17  	     int r = compute(n);
+Target 0: (hello) stopped.
+Process 37363 launched: '/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/examples/projects/make_debug_sample/bin/hello' (x86_64)
+(lldb) breakpoint set --name compute
+Breakpoint 2: where = hello`compute + 7 at hello.c:6:10, address = 0x0000000100000477
+(lldb) register read
+General Purpose Registers:
+       rax = 0x00007ff84615c000  dyld`lsl::sPoolBytes + 19648
+       rbx = 0x00007ff8461572e8  dyld`lsl::sMemoryManagerBuffer
+       rcx = 0x00007ff7bfefe338
+       rdx = 0x00007ff7bfefe070
+       rdi = 0x0000000000000001
+       rsi = 0x00007ff7bfefe060
+       rbp = 0x00007ff7bfefd9d0
+       rsp = 0x00007ff7bfefd9b0
+        r8 = 0x0000000000000001
+        r9 = 0x0000000100026940
+       r10 = 0x0000000000000000
+       r11 = 0x0000000000000206
+       r12 = 0x00007ff7bfefdf68
+       r13 = 0x00007ff8461573a0  dyld`lsl::sPoolBytes + 96
+       r14 = 0x00007ff7bfefde00
+       r15 = 0x00007ff7bfefdf10
+       rip = 0x00000001000004c6  hello`main + 22 at hello.c:14:6
+    rflags = 0x0000000000000202
+        cs = 0x000000000000002b
+        fs = 0x0000000000000000
+        gs = 0x0000000000000000
+

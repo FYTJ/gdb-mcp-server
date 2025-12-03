@@ -1,0 +1,15 @@
+(lldb) platform shell "cd /Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1 && cc -g -O0 -Wall -Wextra -o complex_multi_bugs complex_multi_bugs.c"
+zsh:1: no such file or directory: cd /Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1 && cc -g -O0 -Wall -Wextra -o complex_multi_bugs complex_multi_bugs.c
+error: command returned with status 127
+(lldb) target create /Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs
+Current executable set to '/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs' (x86_64).
+(lldb) run
+Process 15133 stopped
+* thread #1, queue = [32m'com.apple.main-thread'[0m, stop reason = [31mEXC_BAD_ACCESS (code=1, address=0x0)[0m
+    frame #0: [33m0x0000000000000000[0m
+error: memory read failed for 0x0
+Target 0: (complex_multi_bugs) stopped.
+Process 15133 launched: '/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs' (x86_64)
+(lldb) run exec
+Process 22460 exited with status = 0 (0x00000000)
+Process 22460 launched: '/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs' (x86_64)

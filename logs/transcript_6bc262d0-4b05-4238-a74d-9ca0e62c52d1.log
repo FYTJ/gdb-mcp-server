@@ -1,0 +1,9 @@
+(lldb) breakpoint set --name main
+Breakpoint 1: no locations (pending).
+Breakpoint set in dummy target, will get copied into future targets.
+(lldb) expr 1+1
+(int) $0 = 2
+(lldb) expr &x
+error: <user expression 1>:1:2: use of undeclared identifier 'x'
+    1 | &x
+      |  ^

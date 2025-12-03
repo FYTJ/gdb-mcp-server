@@ -1,0 +1,114 @@
+(lldb) target create "/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/examples/projects/make_debug_sample/bin/hello"
+Current executable set to '/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/examples/projects/make_debug_sample/bin/hello' (x86_64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = hello`main + 22 at hello.c:14:6, address = 0x00000001000004c6
+(lldb) process launch
+Process 44080 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+    frame #0: 0x00000001000004c6 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:14:6
+   11  	 }
+   12  	
+   13  	 int main(int argc, char **argv) {
+-> 14  	     printf("hello from make_debug_sample\n");
+    	     ^
+   15  	     fflush(stdout);
+   16  	     int n = argc > 1 ? atoi(argv[1]) : 10;
+   17  	     int r = compute(n);
+Target 0: (hello) stopped.
+Process 44080 launched: '/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/examples/projects/make_debug_sample/bin/hello' (x86_64)
+(lldb) breakpoint set --name compute
+Breakpoint 2: where = hello`compute + 7 at hello.c:6:10, address = 0x0000000100000477
+(lldb) frame info
+frame #0: 0x00000001000004c6 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:14:6
+(lldb) thread step-in
+Process 44080 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = step in
+    frame #0: 0x00000001000004d4 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:15:13
+   12  	
+   13  	 int main(int argc, char **argv) {
+   14  	     printf("hello from make_debug_sample\n");
+-> 15  	     fflush(stdout);
+    	            ^
+   16  	     int n = argc > 1 ? atoi(argv[1]) : 10;
+   17  	     int r = compute(n);
+   18  	     printf("result=%d\n", r);
+Target 0: (hello) stopped.
+(lldb) frame info
+frame #0: 0x00000001000004d4 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:15:13
+(lldb) thread step-in
+Process 44080 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = step in
+    frame #0: 0x00000001000004e3 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:16:19
+   13  	 int main(int argc, char **argv) {
+   14  	     printf("hello from make_debug_sample\n");
+   15  	     fflush(stdout);
+-> 16  	     int n = argc > 1 ? atoi(argv[1]) : 10;
+    	                  ^
+   17  	     int r = compute(n);
+   18  	     printf("result=%d\n", r);
+   19  	     fflush(stdout);
+Target 0: (hello) stopped.
+(lldb) frame info
+frame #0: 0x00000001000004e3 hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:16:19
+(lldb) thread step-in
+Process 44080 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = step in
+    frame #0: 0x000000010000050b hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:17:22
+   14  	     printf("hello from make_debug_sample\n");
+   15  	     fflush(stdout);
+   16  	     int n = argc > 1 ? atoi(argv[1]) : 10;
+-> 17  	     int r = compute(n);
+    	                     ^
+   18  	     printf("result=%d\n", r);
+   19  	     fflush(stdout);
+   20  	     sleep(1);
+Target 0: (hello) stopped.
+(lldb) frame info
+frame #0: 0x000000010000050b hello`main(argc=1, argv=0x00007ff7bfefe060) at hello.c:17:22
+(lldb) thread step-in
+Process 44080 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 2.1
+    frame #0: 0x0000000100000477 hello`compute(x=10) at hello.c:6:10
+   3   	 #include <unistd.h>
+   4   	
+   5   	 int compute(int x) {
+-> 6   	     int s = 0;
+    	         ^
+   7   	     for (int i = 0; i < x; ++i) {
+   8   	         s += i;
+   9   	     }
+Target 0: (hello) stopped.
+(lldb) frame info
+frame #0: 0x0000000100000477 hello`compute(x=10) at hello.c:6:10
+(lldb) expr s
+(int) $0 = -1074799104
+(lldb) p (long)&s
+(long) 140702053816728
+(lldb) memory read -f x -s 4 -c 8 140702053816728
+0x7ff7bfefd998: 0xbfefde00 0x0000000a 0xbfefd9d0 0x00007ff7
+0x7ff7bfefd9a8: 0x00000513 0x00000001 0xbfefdf68 0x0000000a
+(lldb) register read
+General Purpose Registers:
+       rax = 0x000000000000000a
+       rbx = 0x00007ff8461572e8  dyld`lsl::sMemoryManagerBuffer
+       rcx = 0x00007ff845f7fbec  dyld`_main_thread + 172
+       rdx = 0x00007ff845f871f8  __sFX + 248
+       rdi = 0x000000000000000a
+       rsi = 0x00000000000120a8
+       rbp = 0x00007ff7bfefd9a0
+       rsp = 0x00007ff7bfefd9a0
+        r8 = 0x00007ff845f871f0  __sFX + 240
+        r9 = 0x0000000000000000
+       r10 = 0x00000000ffffff00
+       r11 = 0x0000000000000000
+       r12 = 0x00007ff7bfefdf68
+       r13 = 0x00007ff8461573a0  dyld`lsl::sPoolBytes + 96
+       r14 = 0x00007ff7bfefde00
+       r15 = 0x00007ff7bfefdf10
+       rip = 0x0000000100000477  hello`compute + 7 at hello.c:6:10
+    rflags = 0x0000000000000246
+        cs = 0x000000000000002b
+        fs = 0x0000000000000000
+        gs = 0x0000000000000000
+
+(lldb) process kill

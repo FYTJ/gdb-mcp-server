@@ -1,0 +1,21 @@
+(lldb) target create "/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/build/hello"
+Current executable set to '/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/build/hello' (x86_64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = hello`main + 15 at hello.c:3:9, address = 0x000000010000047f
+(lldb) process launch
+Process 9365 stopped
+* thread #1, queue = [32m'com.apple.main-thread'[0m, stop reason = [31mbreakpoint 1.1[0m
+    frame #0: [33m0x000000010000047f[0m hello`main at [36mhello.c[0m:[33m3[0m:[33m9[0m
+[33m  [0m 1   	#include <stdio.h>
+[33m  [0m 2   	[32mint[0m main() {
+[33m->[0m 3   	    [32mint[0m [4mx[0m = [31m0[0m;
+[33m  [0m 4   	    printf("hello\\n");
+[33m  [0m 5   	    x += [31m1[0m;
+[33m  [0m 6   	    printf("x=%d\\n", x);
+[33m  [0m 7   	    [32mreturn[0m [31m0[0m;
+Target 0: (hello) stopped.
+Process 9365 launched: '/Users/zhuyanbo/PycharmProjects/lldb-mcp-server/build/hello' (x86_64)
+(lldb) expr 1+1
+(int) $0 = 2
+(lldb) expr &x
+(int *) $1 = 0x00007ff7bfefd9c8

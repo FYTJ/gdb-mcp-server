@@ -1,0 +1,51 @@
+(lldb) target create /Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs
+Current executable set to '/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs' (x86_64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = complex_multi_bugs`main + 22 at complex_multi_bugs.c:129:29, address = 0x0000000100000486
+(lldb) run exec
+Process 14461 stopped
+* thread #1, queue = [32m'com.apple.main-thread'[0m, stop reason = [31mbreakpoint 1.1[0m
+    frame #0: [33m0x0000000100000486[0m complex_multi_bugs`main(argc=2, argv=0x00007ff7bfefe020) at [36mcomplex_multi_bugs.c[0m:[33m129[0m:[33m29[0m
+[33m  [0m 126 	}
+[33m  [0m 127 	
+[33m  [0m 128 	[32mint[0m main([32mint[0m argc, [32mchar[0m** argv) {
+[33m->[0m 129 	    [32mconst[0m [32mchar[0m* mode = argc [4m>[0m [31m1[0m ? argv[[31m1[0m] : "run-all";
+[33m  [0m 130 	    Project* p = load_project(argc > [31m2[0m ? argv[[31m2[0m] : NULL);
+[33m  [0m 131 	    [32mint[0m r = [31m0[0m;
+[33m  [0m 132 	    [32mif[0m (strcmp(mode, "exec") == [31m0[0m) {
+Target 0: (complex_multi_bugs) stopped.
+Process 14461 launched: '/Users/zhuyanbo/Desktop/风云天际/llm_debug/c_test/multi-bugs1/complex_multi_bugs' (x86_64)
+(lldb) breakpoint set --name execute_task
+Breakpoint 2: where = complex_multi_bugs`execute_task + 16 at complex_multi_bugs.c:97:25, address = 0x00000001000006d0
+(lldb) continue
+Process 14461 resuming
+Process 14461 stopped
+* thread #1, queue = [32m'com.apple.main-thread'[0m, stop reason = [31mbreakpoint 2.1[0m
+    frame #0: [33m0x00000001000006d0[0m complex_multi_bugs`execute_task(p=0x00007f7d55a04130, name="deploy") at [36mcomplex_multi_bugs.c[0m:[33m97[0m:[33m25[0m
+[33m  [0m 94  	}
+[33m  [0m 95  	
+[33m  [0m 96  	[32mstatic[0m [32mint[0m execute_task(Project* p, [32mconst[0m [32mchar[0m* name) {
+[33m->[0m 97  	    Task* t = find_task([4mp[0m, name);
+[33m  [0m 98  	    [32mint[0m s = t->handler(t);
+[33m  [0m 99  	    [32mfor[0m ([32mint[0m i = [31m0[0m; i <= t->dep_count; ++i) {
+[33m  [0m 100 	        s += t->deps[i]->weight;
+Target 0: (complex_multi_bugs) stopped.
+(lldb) thread step-over
+Process 14461 stopped
+* thread #1, queue = [32m'com.apple.main-thread'[0m, stop reason = [31mstep over[0m
+    frame #0: [33m0x00000001000006e1[0m complex_multi_bugs`execute_task(p=0x00007f7d55a04130, name="deploy") at [36mcomplex_multi_bugs.c[0m:[33m98[0m:[33m13[0m
+[33m  [0m 95  	
+[33m  [0m 96  	[32mstatic[0m [32mint[0m execute_task(Project* p, [32mconst[0m [32mchar[0m* name) {
+[33m  [0m 97  	    Task* t = find_task(p, name);
+[33m->[0m 98  	    [32mint[0m s = [4mt[0m->handler(t);
+[33m  [0m 99  	    [32mfor[0m ([32mint[0m i = [31m0[0m; i <= t->dep_count; ++i) {
+[33m  [0m 100 	        s += t->deps[i]->weight;
+[33m  [0m 101 	    }
+Target 0: (complex_multi_bugs) stopped.
+(lldb) frame variable t->dep_count
+(int) t->dep_count = 3
+(lldb) continue
+Process 14461 resuming
+Process 14461 exited with status = 0 (0x00000000)
+(lldb) bt
+error: Command requires a process which is currently stopped.

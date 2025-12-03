@@ -1,0 +1,20 @@
+(lldb) breakpoint set --name main
+Breakpoint 1: no locations (pending).
+Breakpoint set in dummy target, will get copied into future targets.
+(lldb) run
+error: invalid target, create a target using the 'target create' command
+(lldb) breakpoint set --name run_all
+Breakpoint 2: no locations (pending).
+Breakpoint set in dummy target, will get copied into future targets.
+(lldb) continue
+error: invalid target, create a target using the 'target create' command
+(lldb) frame variable p->count
+error: invalid target, create a target using the 'target create' command
+(lldb) expr p->tasks[1]->handler
+error: <user expression 0>:1:1: use of undeclared identifier 'p'
+    1 | p->tasks[1]->handler
+      | ^
+(lldb) continue
+error: invalid target, create a target using the 'target create' command
+(lldb) bt
+error: invalid target, create a target using the 'target create' command

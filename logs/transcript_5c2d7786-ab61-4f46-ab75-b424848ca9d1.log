@@ -1,0 +1,217 @@
+(lldb) breakpoint set --name compute
+Breakpoint 1: no locations (pending).
+Breakpoint set in dummy target, will get copied into future targets.
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) frame info
+error: invalid target, create a target using the 'target create' command
+(lldb) thread step-in
+error: invalid target, create a target using the 'target create' command
+(lldb) expr s
+error: <user expression 0>:1:1: use of undeclared identifier 's'
+    1 | s
+      | ^
+(lldb) p (long)&s
+error: <user expression 1>:1:8: use of undeclared identifier 's'
+    1 | (long)&s
+      |        ^
+(lldb) register read
+error: invalid target, create a target using the 'target create' command
+(lldb) register read
+error: invalid target, create a target using the 'target create' command
+(lldb) process kill
+error: invalid target, create a target using the 'target create' command
